@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Medical AI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <div class="badge">AI Diagnostics</div>
+          <h1>Medical Report Analyzer</h1>
+          <p>
+            Upload a report or paste it directly. The agents will summarize the
+            case and return a multidisciplinary diagnosis you can review and
+            export.
+          </p>
+          <div class="hero-actions">
+            <span class="pill">Secure local processing</span>
+            <span class="pill">Not for clinical use</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">Workflow</div>
+          <ol class="hero-steps">
+            <li>Upload or paste a report</li>
+            <li>Cardiology, Psychology, Pulmonology</li>
+            <li>Team synthesis with 3 key issues</li>
+          </ol>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card input-card">
+          <div class="card-header">
+            <h2>Report Intake</h2>
+            <p>Supported: .txt or pasted notes</p>
+          </div>
+          <form id="report-form" class="form">
+            <label class="field">
+              <span>Upload report file</span>
+              <input id="report-file" type="file" accept=".txt,.md,.rtf" />
+            </label>
+
+            <div class="divider">or paste text</div>
+
+            <label class="field">
+              <span>Report text</span>
+              <textarea
+                id="report-text"
+                rows="10"
+                placeholder="Paste the medical report here..."
+              ></textarea>
+            </label>
+
+            <button class="primary" type="submit">Analyze Report</button>
+            <p class="disclaimer">
+              This demo is for research and educational use only and does not
+              provide medical advice.
+            </p>
+          </form>
+        </section>
+
+        <section class="card output-card">
+          <div class="card-header">
+            <h2>Diagnosis Output</h2>
+            <p>Results appear here after analysis</p>
+          </div>
+          <div id="status" class="status">Waiting for a report...</div>
+          <div id="result" class="result"></div>
+
+          <div class="agent-panel">
+            <h3>Agent Notes</h3>
+            <div id="agents" class="agent-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Client-side markdown renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
